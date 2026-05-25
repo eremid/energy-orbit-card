@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/eremid/energy-orbit-card/compare/v2.1.0...v2.1.1) (2026-05-25)
+
+
+### Bug Fixes
+
+* force re-render when config changes via YAML editor ([fd65203](https://github.com/eremid/energy-orbit-card/commit/fd652034c93896e5a7a89956a3ffc438494c5c62))
+
 ## [2.1.0](https://github.com/eremid/energy-orbit-card/compare/v2.0.0...v2.1.0) (2026-03-21)
 
 
