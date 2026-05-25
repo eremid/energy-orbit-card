@@ -151,6 +151,21 @@ test('_getEntityValue and _getEntityState', async (t) => {
   await t.test('_getEntityState should return raw state', () => {
     assert.strictEqual(card._getEntityState('sensor.string'), 'on');
   });
+
+  await t.test('_getEntityValue and _getEntityState edge cases', () => {
+    card._hass = null;
+    assert.strictEqual(card._getEntityValue('sensor.test'), 0);
+    assert.strictEqual(card._getEntityState('sensor.test'), null);
+
+    card._hass = { states: { 'sensor.test': { state: '10' } } };
+    assert.strictEqual(card._getEntityValue(null), 0);
+    assert.strictEqual(card._getEntityState(null), null);
+    assert.strictEqual(card._getEntityValue(''), 0);
+    assert.strictEqual(card._getEntityState(''), null);
+
+    assert.strictEqual(card._getEntityValue('sensor.missing'), 0);
+    assert.strictEqual(card._getEntityState('sensor.missing'), null);
+  });
 });
 
 test('_getEntityFriendlyName', async (t) => {
