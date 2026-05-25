@@ -188,6 +188,11 @@ const eocSafeColorPattern = /^[a-zA-Z0-9#(),. %_\-]+$/;
 const eocShorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
 const eocFullHexRegex = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i;
 const eocSolarProductionRegex = /(Solar|Production)/gi;
+const eocTempoKeywords = [
+  { key: 'tempo_blue', words: ['bleu', 'blue'] },
+  { key: 'tempo_white', words: ['blanc', 'white'] },
+  { key: 'tempo_red', words: ['rouge', 'red'] }
+];
 class EnergyOrbitCardBase extends HTMLElement {
   _t(key) {
     const lang = (this._hass && this._hass.language) ? this._hass.language.substring(0, 2) : 'en';
@@ -888,10 +893,8 @@ class EnergyOrbitCard extends EnergyOrbitCardBase {
     const getTempoColor = (s) => {
         if(!s) return '#666666';
         const st = s.toLowerCase();
-        if(st.includes('bleu') || st.includes('blue')) return tc.tempo_blue;
-        if(st.includes('blanc') || st.includes('white')) return tc.tempo_white;
-        if(st.includes('rouge') || st.includes('red')) return tc.tempo_red;
-        return '#666666';
+        const match = eocTempoKeywords.find(m => m.words.some(w => st.includes(w)));
+        return match ? tc[match.key] : '#666666';
     };
     if(this.config.show_tempo) {
         const t1 = this._elements['tempo-today-indicator'];
